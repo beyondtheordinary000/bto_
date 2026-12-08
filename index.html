@@ -185,6 +185,49 @@ footer{background:var(--ink);color:#fff;border:0;letter-spacing:.04em;font-size:
 .gal figure{flex:none;margin:0;scroll-snap-align:start}
 .gal img{display:block;height:min(46vh,360px);width:auto;border-radius:16px}
 .gal figcaption{margin-top:8px;font-size:13px;color:var(--mute);letter-spacing:.02em}
+.item{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.item:active{cursor:grabbing}
+.item img{pointer-events:none;-webkit-user-drag:none}
+
+/* ---------- STOREFRONT (v4in-style) ---------- */
+:root{--ink:#161616;--mute:#7a7a7a;--line:#161616;--y:#f4f50a}
+body{background:#fff}
+.topcard{position:fixed;z-index:30;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;max-width:1100px;margin:0 auto;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 8px 30px #0002}
+.mq{background:var(--y);height:30px;overflow:hidden;display:flex;align-items:center;white-space:nowrap}
+.mq div{display:flex;flex:none;animation:mq 24s linear infinite}
+.mq span{font-weight:800;font-size:12.5px;letter-spacing:.14em;padding:0 22px;color:#111}
+@keyframes mq{to{transform:translateX(-100%)}}
+.hd{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 22px}
+.logo{font-weight:900;font-style:italic;font-size:28px;letter-spacing:-.07em;color:#111;text-decoration:none}
+.hd .ic{display:flex;gap:14px}.hd button{display:flex;padding:4px;color:#111}
+#menu{top:calc(98px + env(safe-area-inset-top,0px));z-index:35;border-radius:20px;border-color:#111}
+.hero{position:relative;height:min(88svh,720px);min-height:520px;overflow:hidden;background:radial-gradient(120% 90% at 50% 28%,#dcd9d0 0,#aaa698 55%,#6d695c 100%)}
+.hero img{position:absolute;width:min(64vw,400px);filter:drop-shadow(0 26px 30px #0006);pointer-events:none}
+#hb{left:-6%;bottom:30%;transform:rotate(-7deg)}#hg{right:-8%;bottom:38%;transform:rotate(6deg)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 42%,#000b 100%)}
+.hero .tx{position:absolute;z-index:2;left:24px;right:24px;bottom:78px}
+.hero .tx p{color:#fff;font-weight:800;font-size:clamp(16px,4.6vw,22px);letter-spacing:.16em;margin:0 0 22px}
+#newDrop{background:#fff;color:#111;font-weight:800;font-size:clamp(15px,4.4vw,19px);letter-spacing:.14em;padding:20px 40px;border-radius:999px}
+.sheet{position:relative;z-index:3;margin-top:-42px;background:#fff;border-radius:42px 42px 0 0;padding:52px 24px 30px}
+.sheet .t{font-size:clamp(30px,9.6vw,64px);font-weight:800;letter-spacing:-.035em;text-transform:uppercase;color:#2b2b2b;line-height:1.05;margin:0 auto 34px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 18px;max-width:760px;margin:0 auto}
+.card{display:block;width:100%;text-align:left;padding:0;--iw:min(38vw,260px)}
+.ph{position:relative;aspect-ratio:1/1.02;background:radial-gradient(ellipse 62% 52% at 50% 58%,#eeeeee 0,#f8f8f8 55%,#fff 100%);display:flex;align-items:center;justify-content:center;overflow:visible}
+.ph img{width:92%;display:block;filter:drop-shadow(0 16px 14px #0002)}
+.bd{position:absolute;top:8px;right:0;z-index:4;background:#000;color:#fff;font-weight:800;font-size:11px;letter-spacing:.1em;padding:10px 16px;border-radius:999px}
+.sz{display:flex;gap:22px;margin-top:14px;font-weight:700;font-size:17px;color:#8a8a8a}
+.card.out .sz span{text-decoration:line-through;color:#b3b3b3}
+.card h3{font-size:clamp(15px,4.6vw,20px);font-weight:400;text-transform:uppercase;line-height:1.35;letter-spacing:.01em;margin:12px 0 12px;color:#222}
+.pp{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.pp s{color:#999;font-size:14px;letter-spacing:.01em}
+.chip{background:var(--y);padding:6px 12px;border-radius:7px;font-weight:800;font-size:14px;letter-spacing:.02em;color:#111}
+#shop{display:none;min-height:0;padding:0 0 60px}
+#shop.open{display:block;position:fixed;inset:0;z-index:40;overflow-y:auto;overflow-x:hidden;background:#fff;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+.pvbar{position:sticky;top:0;z-index:6;background:#fffd;backdrop-filter:blur(8px);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
+#pvBack{background:#111;color:#fff;font-weight:800;font-size:13px;letter-spacing:.12em;padding:12px 22px;border-radius:999px}
+#shop .rack{margin-top:26px}
+.sizes button,#add,.qty{border-radius:999px}
+#add:disabled{background:#c4c4c4}
+@media(min-width:900px){.hero img{width:360px}#hb{left:22%}#hg{right:22%}}
 </style>
 </head>
 <body>
@@ -253,32 +296,38 @@ footer{background:var(--ink);color:#fff;border:0;letter-spacing:.04em;font-size:
 
 
 
-<header>
-  <div class="hl"><button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 9h20M3 17h20"/></svg></button></div>
-  <a class="wm" href="#shop">beyond the ordinary</a>
-  <div class="hr"><button id="cartBtn" aria-label="Email us"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="6.5" width="21" height="15" rx="3"/><path d="m5 9 9 7 9-7"/></svg></button></div>
-</header>
-<nav id="menu" aria-label="Menu"><a href="#shop">Shop</a><a href="#about">About</a><a href="#policies">Policies</a></nav>
+<div class="topcard" id="top">
+  <div class="mq"><div><span>LIMITED QUANTITIES</span><span>NO RESTOCK</span><span>LIMITED QUANTITIES</span><span>NO RESTOCK</span><span>LIMITED QUANTITIES</span><span>NO RESTOCK</span></div><div aria-hidden="true"><span>LIMITED QUANTITIES</span><span>NO RESTOCK</span><span>LIMITED QUANTITIES</span><span>NO RESTOCK</span><span>LIMITED QUANTITIES</span><span>NO RESTOCK</span></div></div>
+  <div class="hd"><a class="logo" href="#top">BTO</a>
+    <div class="ic">
+      <button id="cartBtn" aria-label="Email us"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="6.5" width="21" height="15" rx="3"/><path d="m5 9 9 7 9-7"/></svg></button>
+      <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"><path d="M3 6h20M3 13h20M3 20h20"/></svg></button>
+    </div>
+  </div>
+</div>
+<section class="hero" id="hero"><img id="hb" alt=""><img id="hg" alt=""><div class="tx"><p>DROP 01 · 40 PIECES</p><button id="newDrop">NEW DROP</button></div></section>
+<section class="sheet" id="products"><h1 class="t">Very limited stock</h1><div class="grid" id="grid"></div></section>
+<nav id="menu" aria-label="Menu"><a href="#products">Shop</a><a href="#about">About</a><a href="#policies">Policies</a></nav>
 
 <main>
-  <section id="shop">
+  <section id="shop"><div class="pvbar"><button id="pvBack" aria-label="Back to shop">← BACK</button></div>
     <div class="rack" id="rack">
       <div class="rail"></div>
       <div id="items" style="display:contents"></div>
       <div class="tags" id="tags" aria-label="Colors"></div>
     </div>
-    <p class="hint">TAP A JACKET</p>
+    <p class="hint">TAP A JACKET · DRAG TO SWING IT</p>
     <div class="gal" id="gal" hidden aria-label="Jacket photos"></div>
     <div class="buy" id="buy" hidden>
       <h3 id="bName">BTO Wool Jacket</h3>
-      <div class="pr"><b class="now">1,500 EGP</b> <s class="was">2,000 EGP</s></div>
+      <div class="pr"><b class="now">LE 1,500.00</b> <s class="was">LE 2,000.00</s></div>
       <div class="stock" id="stock"><i></i><span id="stockTx">Low stock</span></div>
       <div class="col" id="bCol"></div>
       <div class="dots" id="dots" aria-label="Colors"></div>
       <div class="lbl">Size</div>
       <div class="sizes" id="sizes"></div>
       <a class="sg" id="sg" href="#policies">SIZE GUIDE</a>
-      <div class="drop"><span>DROP 01 · 30 PIECES ONLY</span><span>LANDS IN 5–7 DAYS · FIRST COME, FIRST SERVED</span></div>
+      <div class="drop"><span>DROP 01 · 40 PIECES ONLY</span><span>LANDS IN 5–7 DAYS · FIRST COME, FIRST SERVED</span></div>
       <div class="act"><div class="qty"><button id="qm" aria-label="Less">−</button><span id="qv">1</span><button id="qp" aria-label="More">+</button></div><button id="add" disabled>SELECT SIZE</button></div>
       <div class="sm"><button id="back">Back to rack</button></div>
       <div class="pol acc">
@@ -368,6 +417,16 @@ function setDet(id){const im=IMG[id],L=[['logo','Script embroidery'],['collar','
  $('#gal').innerHTML=all.map(([u,t])=>`<figure><img src="${u}" alt="${t}"><figcaption>${t}</figcaption></figure>`).join('');$('#gal').scrollLeft=0}
 setDet('black');
 
+$('#hb').src=IMG.black.cut;$('#hg').src=IMG.gray.cut;
+$('#grid').innerHTML=P.map(p=>`<button class="card${p.na?' out':''}" data-id="${p.id}" aria-label="BTO Wool Jacket ${p.col}${p.na?' - unavailable':''}"><div class="ph"><span class="bd">${p.na?'UNAVAILABLE':'40 PIECES'}</span><img src="${IMG[p.id].cut}" alt="BTO wool jacket in ${p.col.toLowerCase()}">${p.na?'<span class="na"><b>غير متوفر</b><em>UNAVAILABLE</em></span>':''}</div><div class="sz">${['M','L','XL','2XL'].map(x=>`<span>${x}</span>`).join('')}</div><h3>BTO WOOL JACKET (${p.col.toLowerCase()})</h3><div class="pp"><s>LE 2,000.00</s><b class="chip">LE 1,500.00</b></div></button>`).join('');
+function toTop(){const sh=$('#shop');(sh.classList.contains('open')?sh:window).scrollTo({top:0,behavior:'smooth'})}
+function openPV(id){$('#shop').classList.add('open');document.body.style.overflow='hidden';requestAnimationFrame(()=>focusOn(id))}
+function closePV(){unfocus();$('#shop').classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>openPV(c.dataset.id));
+$('#pvBack').onclick=closePV;
+$('#newDrop').onclick=()=>$('#products').scrollIntoView({behavior:'smooth'});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#shop').classList.contains('open')&&!cur)closePV()});
+
 function focusOn(id){
  cur=P.find(p=>p.id===id);const rack=$('#rack');rack.classList.add('focus');
  const rr=rack.getBoundingClientRect(),cx=rr.left+rr.width/2;
@@ -379,9 +438,27 @@ function focusOn(id){
  $('#add').disabled=true;$('#add').textContent=cur.na?'UNAVAILABLE':'SELECT SIZE';
  document.querySelectorAll('#sizes button').forEach(b=>b.disabled=!!cur.na);$('.drop').style.display=cur.na?'none':'';
  const buy=$('#buy');buy.hidden=false;buy.classList.remove('in');void buy.offsetWidth;buy.classList.add('in');
- setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),400)}
-function unfocus(){$('#rack').classList.remove('focus');items.forEach(i=>i.classList.remove('on'));$('#buy').hidden=true;$('#gal').hidden=true;cur=null;scrollTo({top:0,behavior:'smooth'})}
-items.forEach(i=>i.onclick=()=>focusOn(i.dataset.id));
+ setTimeout(()=>toTop(),400)}
+function unfocus(){$('#rack').classList.remove('focus');items.forEach(i=>i.classList.remove('on'));$('#buy').hidden=true;$('#gal').hidden=true;cur=null;toTop()}
+items.forEach(i=>{
+ const sw=i.querySelector('.sw');let d=null,th=0,w=0,raf=0;
+ const set=a=>{sw.style.transform='rotate('+a.toFixed(2)+'deg)'};
+ const release=()=>{cancelAnimationFrame(raf);let last=performance.now();
+  const step=t=>{const dt=Math.min(.03,(t-last)/1000);last=t;
+   w+=(-60*th-3.4*w)*dt;th+=w*dt;set(th);
+   if(Math.abs(th)<.12&&Math.abs(w)<.6){sw.style.transform='';sw.style.animation='';th=0;w=0;return}
+   raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+ i.addEventListener('pointerdown',e=>{if(e.button>0)return;cancelAnimationFrame(raf);i._moved=false;
+  const r=i.getBoundingClientRect();d={sx:e.clientX,th0:th,L:Math.max(r.height*1.15,110),lt:performance.now(),lth:th};
+  sw.style.animation='none';try{i.setPointerCapture(e.pointerId)}catch(_){}});
+ i.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.sx;if(Math.abs(dx)>6)i._moved=true;
+  const n=Math.max(-55,Math.min(55,d.th0-Math.atan(dx/d.L)*57.2958)),now=performance.now(),dt=Math.max(.008,(now-d.lt)/1000);
+  w=w*.5+((n-d.lth)/dt)*.5;d.lt=now;d.lth=n;th=n;set(th)});
+ const up=()=>{if(!d)return;d=null;w=Math.max(-420,Math.min(420,w));release()};
+ i.addEventListener('pointerup',up);i.addEventListener('pointercancel',up);
+ i.addEventListener('dragstart',e=>e.preventDefault());
+ i.onclick=()=>{if(i._moved){i._moved=false;return}focusOn(i.dataset.id)};
+});
 tags.forEach(t=>t.onclick=()=>focusOn(t.dataset.id));
 $('#back').onclick=unfocus;
 $('#qm').onclick=()=>{if(cur&&cur.na)return;qty=Math.max(1,qty-1);$('#qv').textContent=qty};
@@ -394,7 +471,7 @@ const MAIL='beyondtheordinary000@gmail.com';
 function mail(sub,body){const a=document.createElement('a');a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);document.body.appendChild(a);a.click();a.remove();toast(MAIL)}
 $('#add').onclick=()=>mail('New order — BTO Wool Jacket ('+cur.col+')','Hi BTO, I would like to order:\n\nBTO Wool Jacket\nColor: '+cur.col+'\nSize: '+size+'\nQuantity: 1\n\nName:\nPhone:\nAddress:\n');
 $('#cartBtn').onclick=()=>mail('BTO','Hi BTO,\n\n');
-const PRICE='1,500 EGP';
+const PRICE='LE 1,500.00';
 const _f=focusOn;
 focusOn=function(id){_f(id);const rack=$('#rack'),w=rack.offsetWidth;let k=0;items.forEach(it=>{if(it.dataset.id!==id){const c=it.offsetLeft+it.offsetWidth/2;it.style.setProperty('--gx',(w*(innerWidth<=640?.16:.2)+k*w*.1-c)+'px');k++}})};
 function orderText(){const v=s=>$(s).value.trim();return ['New order — BTO Wool Jacket','','Item: BTO Wool Jacket','Color: '+cur.col,'Size: '+size,'Quantity: '+qty,'Price: '+PRICE+' each','','Customer details','Name: '+v('#fN'),'Phone: '+v('#fP'),'Governorate / City: '+v('#fC'),'Address: '+v('#fA'),'Notes: '+(v('#fT')||'-'),'','Sent from the BTO website'].join('\n')}
