@@ -282,6 +282,23 @@ body{background:#fff}
 .pimg img:not(.cut){object-fit:contain;object-position:50% 50%}
 .thumbs img{object-position:50% 18%}
 .thumbs button{background:#fff}
+
+/* ---------- SIZE FINDER ---------- */
+.sgt{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:16px}
+.sgt th{text-align:left;font-weight:700;color:#8a8a8a;font-size:14px;letter-spacing:.08em;padding:10px 8px 10px 0;border-bottom:1.5px solid #e8e8e8}
+.sgt td{padding:14px 8px 14px 0;border-bottom:1px solid #eee;color:#222}.sgt td:first-child{font-weight:800}
+.sgt tr.hl td{background:#f4f50a33}
+.fit{margin:30px 0 4px;padding:22px 20px;border:1.5px solid #e2e2e2;border-radius:20px;background:#fafafa}
+.fh{font-weight:800;font-size:15px;letter-spacing:.1em;color:#222;margin-bottom:16px}
+.fr{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;color:#555;margin:8px 0 6px}.fr b{font-size:22px;color:#111;font-weight:700}
+.fit input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:#ddd;outline:none;margin:6px 0 14px}
+.fit input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#111;border:4px solid #fff;box-shadow:0 1px 5px #0004}
+.fit input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#111;border:4px solid #fff}
+.fres{display:flex;align-items:center;gap:14px;margin:12px 0 14px;min-height:64px;font-size:16px;color:#333;line-height:1.4}
+.fres .sz2{flex:none;min-width:72px;height:64px;padding:0 14px;border-radius:14px;background:#111;color:#f4f50a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px}
+.fpick{display:block;width:100%;height:52px;border-radius:999px;background:#f4f50a;color:#000;font-weight:800;letter-spacing:.08em;font-size:15px}
+.fpick:disabled{background:#e2e2e2;color:#999}
+.fnote{margin:12px 0 0;font-size:13px;color:#888}
 </style>
 </head>
 <body>
@@ -375,6 +392,16 @@ body{background:#fff}
     <div class="lbl">SIZE</div><div class="sizes" id="sizes"></div>
     <div class="stock" id="stock"><i></i><span id="stockTx"></span></div>
     <button id="add" class="big" disabled>Select size</button>
+    <div class="fit" id="fit">
+      <div class="fh">FIND YOUR SIZE · اعرف مقاسك</div>
+      <label class="fr"><span>Height · الطول</span><b id="hV">175 cm</b></label>
+      <input type="range" id="hR" min="160" max="195" step="1" value="175" aria-label="Height in cm">
+      <label class="fr"><span>Weight · الوزن</span><b id="wV">70 kg</b></label>
+      <input type="range" id="wR" min="50" max="110" step="1" value="70" aria-label="Weight in kg">
+      <div class="fres" id="fRes"></div>
+      <button type="button" class="fpick" id="fPick">Select this size</button>
+      <p class="fnote">Boxy fit — sizes by height and weight, not jacket measurements.</p>
+    </div>
     <div class="acc" id="acc"></div>
   </div>
   <div class="sbar"><div class="sbi"><img id="sbImg" alt=""></div><div class="sbt"><small id="sbName"></small><b>LE 1,300.00</b></div><button id="add2" disabled>SELECT SIZE</button></div>
@@ -408,7 +435,8 @@ body{background:#fff}
       </div></details>
       <details><summary>Size guide</summary><div class="b">
         <p>The BTO wool jacket has a boxy fit with dropped shoulders, and the sizes run relaxed. Pick your usual size for the intended look, or size down if you prefer a closer fit. Not sure? Email us your height and weight and we'll recommend a size.</p>
-      </div></details>
+      
+        <table class="sgt"><thead><tr><th>Size</th><th>Height</th><th>Weight</th></tr></thead><tbody><tr><td>M</td><td>165–172 cm</td><td>55–68 kg</td></tr><tr><td>L</td><td>170–178 cm</td><td>65–76 kg</td></tr><tr><td>XL</td><td>177–185 cm</td><td>75–88 kg</td></tr><tr><td>2XL</td><td>182–190 cm</td><td>85–100 kg</td></tr></tbody></table></div></details>
       <details><summary>Care</summary><div class="b">
         <ul><li>Dry clean recommended.</li><li>Spot clean gently with a damp cloth.</li><li>Do not tumble dry or iron the embroidery directly.</li><li>Store on a wide hanger.</li></ul>
       </div></details>
@@ -490,6 +518,21 @@ $('#ordX').onclick=closeOrd;$('#ord').onclick=e=>{if(e.target.id==='ord')closeOr
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ord').classList.contains('on'))closeOrd()});
 $('#menuBtn').onclick=()=>{const m=$('#menu'),o=m.classList.toggle('on');$('#menuBtn').setAttribute('aria-expanded',o)};
 $('#menu').onclick=()=>{$('#menu').classList.remove('on')};
+
+
+/* size finder */
+(()=>{const S=[['M',165,172,55,68],['L',170,178,65,76],['XL',177,185,75,88],['2XL',182,190,85,100]];
+ const hR=$('#hR'),wR=$('#wR');let rec=null;
+ const out=(v,a,b)=>v<a?a-v:v>b?v-b:0;
+ function calc(){const h=+hR.value,w=+wR.value;$('#hV').textContent=h+' cm';$('#wV').textContent=w+' kg';
+  let best=null,bs=1e9;S.forEach(r=>{const sc=out(h,r[1],r[2])/(r[2]-r[1])+out(w,r[3],r[4])/(r[4]-r[3]);if(sc<=bs){bs=sc;best=r}});
+  rec=best[0];const inside=out(h,best[1],best[2])===0&&out(w,best[3],best[4])===0;
+  const el=$('#fRes');el.innerHTML='<div class="sz2">'+rec+'</div><div>'+(inside?'Recommended size for you<br><span style="color:#777">المقاس المناسب ليك</span>':'Closest size · أقرب مقاس<br><span style="color:#777">Email us if you want to be sure.</span>')+'</div>';
+  document.querySelectorAll('.sgt tbody tr').forEach(tr=>tr.classList.toggle('hl',tr.firstChild.textContent===rec));
+  $('#fPick').disabled=!!(cur&&cur.na);$('#fPick').textContent='Select size '+rec}
+ hR.oninput=wR.oninput=calc;
+ $('#fPick').onclick=()=>{const b=[...document.querySelectorAll('#sizes button')].find(x=>x.textContent===rec);if(b&&!b.disabled)b.click()};
+ const _sp=showProduct;showProduct=function(id){_sp(id);calc()};calc()})();
 
 /* intro: zoom into the car, smoke, reveal */
 const intro=$('#intro');let started=false;
