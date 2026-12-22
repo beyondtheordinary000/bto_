@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#000000">
 <title>Beyond The Ordinary — BTO</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -317,6 +318,41 @@ body{background:#fff}
 #ordMail{background:#fff;color:var(--ink);border:1.5px solid var(--ink);height:48px;font-size:15px}
 footer{padding-bottom:96px}
 @media(max-width:380px){.wa-fab span{display:none}.wa-fab{padding:0 16px}}
+
+/* ---------- ALL BLACK / MYSTERIOUS ---------- */
+:root{--bg:#000;--ink:#d8d8d8;--mute:#777;--line:#242424;--y:#d8d8d8;color-scheme:dark}
+html,body,.sheet,#shop.open,.pvbar,.topcard,#menu,.sheet2,footer,section.pad{background:#000;color:var(--ink)}
+.topcard{border:1px solid #222;box-shadow:0 10px 40px #000}
+.mq{background:#080808;border-bottom:1px solid #222}.mq span{color:#8a8a8a;letter-spacing:.3em}
+.logo,.hd button,#pvBack,.wtop,#menu a,.sheet .t,.card h3,#bName,.fh,.fr b,.acc summary,.acc .b,.sgt td,.pdp .stock,.fres,.trust b,.codn{color:var(--ink)}
+svg[stroke="#111"],svg [stroke="#111"]{stroke:#d8d8d8}
+.sheet{box-shadow:0 -40px 60px #000}.sheet .t{letter-spacing:.12em;font-weight:500}
+.hero{background:#000}
+.hero::after{background:linear-gradient(180deg,#0000 45%,#000b 78%,#000 100%)}
+#newDrop{background:transparent;color:#eee;border:1px solid #666}
+/* soft spotlight so black pieces stay visible */
+.ph,.pimg{background:radial-gradient(ellipse 65% 55% at 50% 48%,#777 0,#2b2b2b 50%,#000 100%)}
+.pimg img:not(.cut),.thumbs img,.sbi img{filter:brightness(.85) contrast(1.08)}
+.bd,.chip{background:#111;color:#eee;border:1px solid #444}
+.trust div,.codn,.fit,.fres .sz2{background:#080808;border-color:#242424;color:#aaa}
+.sizes button,.pdp .sizes button,.cols button,.thumbs button,.dots button,.sbi,.qty{background:#0a0a0a;color:#999;border-color:#2a2a2a}
+.sizes button[aria-pressed=true],.pdp .sizes button[aria-pressed=true],.cols button[aria-pressed=true]{background:#d8d8d8;color:#000;border-color:#d8d8d8}
+.thumbs button[aria-current=true]{border-color:#d8d8d8}
+.pdp .sizes button.x{background:#050505;color:#444;text-decoration:line-through}
+#add.big,#add2,.fpick,.sheet2 .go,#toast{background:#d8d8d8;color:#000}
+#add.big:disabled,#add2:disabled,.fpick:disabled{background:#141414;color:#555}
+.sbar{background:#000;border-top:1px solid #222}
+.sheet2,#menu{border:1px solid #2a2a2a}
+.sheet2 input,.sheet2 textarea{background:#080808;color:#eee;border-color:#2a2a2a}
+#ordMail{background:#000;color:#d8d8d8;border-color:#444}
+.wa-fab,.waq,.sheet2 .wa{background:#000;color:#eee;border:1px solid #555;box-shadow:none;animation:none}
+.wa-fab svg,.waq svg,.sheet2 .wa svg{color:#25D366}
+.acc details,.acc details:last-child,.pol details,.pol details:first-of-type,.sgt th,.sgt td{border-color:#222}
+.acc summary::after,.pol summary::after{border-color:#d8d8d8}
+.sgt tr.hl td{background:#1a1a1a}
+.fit input[type=range]{background:#2a2a2a}
+.fit input[type=range]::-webkit-slider-thumb{background:#d8d8d8;border-color:#000}
+.fit input[type=range]::-moz-range-thumb{background:#d8d8d8;border-color:#000}
 </style>
 </head>
 <body>
